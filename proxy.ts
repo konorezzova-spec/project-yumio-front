@@ -3,7 +3,7 @@ import { cookies } from "next/headers";
 import { parseSetCookie } from "cookie";
 import { checkServerSession } from "./lib/api/serverApi";
 
-const privateRoutes = ["/profile"];
+const privateRoutes = ["/profile", "/add-recipe"];
 const publicRoutes = ["login", "register", "recipes"];
 
 export async function proxy(request: NextRequest) {
@@ -86,5 +86,6 @@ export const config = {
     "/about/:path*",
     "/login",
     "/register",
+    "/add-recipe",
   ],
 };

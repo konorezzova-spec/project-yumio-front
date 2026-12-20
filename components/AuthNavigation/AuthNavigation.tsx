@@ -38,7 +38,7 @@ export default function AuthNavigation({ onClick }: AuthNavigationProps) {
           <li>
             <Link
               className={`${css.btn} ${css.laptopBtn}`}
-              href="/profile/recipes/create"
+              href="/add-recipe"
               prefetch={false}
               onClick={onClick}
             >
@@ -71,7 +71,7 @@ export default function AuthNavigation({ onClick }: AuthNavigationProps) {
           <li>
             <Link
               className={`${css.btn} ${css.mobBtn}`}
-              href="/profile/recipes/create"
+              href="/add-recipe"
               prefetch={false}
               onClick={onClick}
             >

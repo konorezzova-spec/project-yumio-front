@@ -1,0 +1,9 @@
+.form_wrapper {
+  font-family: var(--font-family);
+  color: var(--black);
+  h3 {
+    font-weight: 600;
+    font-size: 24px;
+    margin-bottom: 4px;
+  }
+}
