@@ -3,9 +3,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import AvatarPicker from "@/components/AvatarPicker/AvatarPicker";
 import { getMe, updateMe, uploadImage } from "@/lib/api/clientApi";
 import css from "./EditProfile.module.css";
+import ImagePicker from "@/components/ImagePicker/ImagePicker";
 
 const EditProfile = () => {
   const [userName, setUserName] = useState("");
@@ -36,7 +36,7 @@ const EditProfile = () => {
   return (
     <div className={css.container}>
       <h1>Edit profile</h1>
-      <AvatarPicker profilePhotoUrl={avatarUrl} onChangePhoto={setFile} />
+      <ImagePicker photoUrl={avatarUrl} onChangePhoto={setFile} />
 
       <form onSubmit={handleSaveUser}>
         <input type="text" value={userName} onChange={handleChange} />
