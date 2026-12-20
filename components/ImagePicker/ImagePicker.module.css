@@ -3,11 +3,17 @@
   height: 383px;
   background-color: var(--gray-3);
   border-radius: 12px;
-  border: 1px solid white;
   display: flex;
   align-items: center;
   justify-content: center;
   position: relative;
+  @media screen and (min-width: 768px) {
+    width: 704px;
+  }
+  @media screen and (min-width: 1440px) {
+    width: 391px;
+    height: 374px;
+  }
 }
 
 .image {

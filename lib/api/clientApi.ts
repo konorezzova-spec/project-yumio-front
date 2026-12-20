@@ -41,14 +41,32 @@ export type CreateRecipeParams = Pick<
   | "instructions"
   | "description"
   | "time"
+  | "calories"
   | "ingredients"
 >;
 
 export const createRecipe = async (
-  recipe: CreateRecipeParams
+  recipe: CreateRecipeParams,
+  photo?: File | null
 ): Promise<Recipe> => {
-  const response = await nextServer.post<Recipe>("/me/recipes", recipe);
-  return response.data;
+  const formData = new FormData();
+
+  formData.append("title", recipe.title);
+  formData.append("category", String(recipe.category));
+  formData.append("area", String(recipe.area));
+  formData.append("instructions", String(recipe.instructions));
+  formData.append("description", recipe.description);
+  formData.append("time", String(recipe.time));
+  formData.append("calories", String(recipe.calories));
+  formData.append("ingredients", JSON.stringify(recipe.ingredients));
+
+  if (photo) {
+    formData.append("file", photo);
+  }
+
+  const { data } = await nextServer.post("/me/recipes", formData);
+
+  return data;
 };
 
 // має виконувати запит для видалення рецепту за заданим ідентифікатором. Приймає ID рецепта та повертає інформацію про видалений рецепт у відповіді.
@@ -124,6 +142,7 @@ export const updateMe = async (payload: UpdateUserRequest) => {
 //   });
 //   return data;
 // };
+
 export const uploadImage = async (file: File): Promise<string> => {
   const formData = new FormData();
   formData.append("file", file);
