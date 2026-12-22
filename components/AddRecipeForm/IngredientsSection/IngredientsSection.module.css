@@ -1,0 +1,30 @@
+.ingredients_table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.ingredients_table th,
+.ingredients_table td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+.ingredients_table th {
+  font-weight: 600;
+}
+
+.ingredients_table td:last-child {
+  text-align: right;
+}
+
+.ingredients_table button {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.icon {
+  fill: currentColor;
+}

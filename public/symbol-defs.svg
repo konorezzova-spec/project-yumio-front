@@ -1,5 +1,8 @@
 <svg aria-hidden="true" style="position: absolute; width: 0; height: 0; overflow: hidden;" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <defs>
+<symbol id="trash-can" viewBox="0 0 32 32">
+<path stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="0.6667" d="M16 21.846v-8.769M12.346 9.423h7.308M12.346 9.423v-1.462c0-0.807 0.654-1.462 1.462-1.462h4.385c0.807 0 1.462 0.654 1.462 1.462v1.462M12.346 9.423h-3.654M19.654 9.423h3.654M23.308 9.423h2.192M23.308 9.423v13.154c0 1.614-1.309 2.923-2.923 2.923h-8.769c-1.614 0-2.923-1.309-2.923-2.923v-13.154M6.5 9.423h2.192"></path>
+</symbol>
 <symbol id="cloc" viewBox="0 0 32 32">
 <path stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="0.6667" d="M16 10.154v6.577l4.385 3.654M25.5 16c0 5.247-4.253 9.5-9.5 9.5s-9.5-4.253-9.5-9.5c0-5.247 4.253-9.5 9.5-9.5s9.5 4.253 9.5 9.5z"></path>
 </symbol>

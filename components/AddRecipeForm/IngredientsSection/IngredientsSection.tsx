@@ -1,0 +1,108 @@
+"use client";
+
+import { Ingredient } from "@/types/recipe";
+import { FieldArray, useFormikContext } from "formik";
+import { FormValues } from "../AddRecipeForm";
+import FormikSelect from "../FormikSelect";
+import FormikField from "../FormikField";
+import css from "./IngredientsSection.module.css";
+
+interface IngredientsSectionProps {
+  ingredientsList: Ingredient[];
+}
+
+export default function IngredientsSection({
+  ingredientsList,
+}: IngredientsSectionProps) {
+  const { values, setFieldValue } = useFormikContext<FormValues>();
+
+  const selectedIngredient = ingredientsList.find(
+    ingredient => ingredient._id === values.ingredientId
+  );
+
+  return (
+    <section>
+      <h3>Ingredients</h3>
+
+      <FormikSelect
+        name="ingredientId"
+        label="Name"
+        options={ingredientsList.map(ingredient => ({
+          value: ingredient._id,
+          label: ingredient.name,
+        }))}
+        placeholder="Ingredient"
+      />
+
+      <FormikField name="amount" label="Amount" placeholder="100 g" />
+
+      <FieldArray name="ingredients">
+        {({ push, remove }) => (
+          <>
+            <button
+              type="button"
+              onClick={() => {
+                if (!selectedIngredient || !values.amount.trim()) {
+                  return;
+                }
+
+                push({
+                  id: selectedIngredient._id,
+                  measure: values.amount.trim(),
+                });
+
+                setFieldValue("ingredientId", "");
+                setFieldValue("amount", "");
+              }}
+            >
+              Add new ingredient
+            </button>
+
+            <table className={css.ingredients_table}>
+              <thead>
+                <tr>
+                  <th scope="col">Name:</th>
+                  <th scope="col">Amount:</th>
+                  <th scope="col"></th>
+                </tr>
+              </thead>
+
+              <tbody>
+                {values.ingredients.map((ingredient, index) => {
+                  const ingredientInfo = ingredientsList.find(
+                    item => item._id === ingredient.id
+                  );
+
+                  return (
+                    <tr key={`${ingredient.id}-${index}`}>
+                      <td>{ingredientInfo?.name ?? "Unknown ingredient"}</td>
+
+                      <td>{ingredient.measure}</td>
+
+                      <td>
+                        <button
+                          type="button"
+                          onClick={() => remove(index)}
+                          aria-label={`Remove ${ingredientInfo?.name}`}
+                        >
+                          <svg
+                            className={css.icon}
+                            width="24"
+                            height="24"
+                            aria-hidden="true"
+                          >
+                            <use href="/symbol-defs.svg#trash-can" />
+                          </svg>
+                        </button>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </>
+        )}
+      </FieldArray>
+    </section>
+  );
+}

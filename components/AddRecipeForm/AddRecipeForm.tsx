@@ -14,6 +14,7 @@ import Loader from "../Loader/Loader";
 import FormikField from "./FormikField";
 import { Category, Ingredient } from "@/types/recipe";
 import FormikSelect from "./FormikSelect";
+import IngredientsSection from "./IngredientsSection/IngredientsSection";
 
 export interface FormValues {
   title: string;
@@ -23,8 +24,9 @@ export interface FormValues {
   description: string;
   time: string;
   calories: string;
+  ingredientId: string;
+  amount: string;
   ingredients: {
-    _id: string;
     id: string;
     measure: string;
   }[];
@@ -38,6 +40,8 @@ const initialValues: FormValues = {
   description: "",
   time: "",
   calories: "",
+  ingredientId: "",
+  amount: "",
   ingredients: [],
 };
 
@@ -46,10 +50,6 @@ const schema = Yup.object({
     .trim()
     .min(2, "Title must be at least 2 characters")
     .max(20, "Title is too long!")
-    // .matches(
-    //   /^[a-zA-Z][a-zA-Z\s'-]*$/,
-    //   "Use English letters, spaces, apostrophes, or hyphens."
-    // )
     .required("Please enter title."),
 
   description: Yup.string()
@@ -195,6 +195,7 @@ export default function AddRecipeForm({
               className={css.category}
             />
           </div>
+          <IngredientsSection ingredientsList={ingredients} />
 
           <button type="submit" className={css.button}>
             Publish Recipe
