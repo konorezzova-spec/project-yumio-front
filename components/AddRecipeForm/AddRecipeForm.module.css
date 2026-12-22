@@ -54,3 +54,15 @@
     0 0 0 2px var(--white);
   background-color: var(--light-brown);
 }
+
+.calories_box {
+  display: flex;
+  width: 100%;
+  gap: 24px;
+}
+.calories {
+  width: 50%;
+}
+.category {
+  width: 50%;
+}

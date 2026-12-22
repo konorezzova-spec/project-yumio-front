@@ -15,6 +15,7 @@ interface FormikFieldProps {
   min?: number;
   max?: number;
   step?: number;
+  className?: string;
 }
 
 export default function FormikField({
@@ -28,6 +29,7 @@ export default function FormikField({
   min,
   max,
   step,
+  className,
 }: FormikFieldProps) {
   //Formik знаходить поле за його name і повертає його стан
   const [field, meta] = useField(name);
@@ -51,13 +53,14 @@ export default function FormikField({
           rows={rows}
           placeholder={placeholder}
           disabled={disabled}
-          className={fieldClassName}
+          className={`${fieldClassName} ${className}`}
           aria-invalid={Boolean(hasError)}
           aria-describedby={hasError ? `${fieldId}-error` : undefined}
         />
       ) : (
         <input
           {...field}
+          value={field.value ?? ""}
           id={fieldId}
           type={type}
           min={min}
@@ -65,7 +68,7 @@ export default function FormikField({
           step={step}
           placeholder={placeholder}
           disabled={disabled}
-          className={fieldClassName}
+          className={`${fieldClassName} ${className}`}
           aria-invalid={Boolean(hasError)}
           aria-describedby={hasError ? `${fieldId}-error` : undefined}
         />

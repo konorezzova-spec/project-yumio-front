@@ -1,26 +1,26 @@
 import { create } from "zustand";
-import type { CreateRecipeParams } from "../api/clientApi";
+import { FormValues } from "../../components/AddRecipeForm/AddRecipeForm";
 import { persist } from "zustand/middleware";
 
 interface RecipeDraftStore {
-  draft: CreateRecipeParams;
+  draft: FormValues;
   //передаю повний об'єкт рецепта
-  setDraft: (recipe: CreateRecipeParams) => void;
+  setDraft: (recipe: FormValues) => void;
   //оновлюю окремі поля форми
-  updateDraft: (data: Partial<CreateRecipeParams>) => void;
+  updateDraft: (data: Partial<FormValues>) => void;
   clearDraft: () => void;
   hasHydrated: boolean;
   setHasHydrated: (state: boolean) => void;
 }
 
-const initialDraft: CreateRecipeParams = {
+const initialDraft: FormValues = {
   title: "",
   category: "",
   area: "",
   instructions: "",
   description: "",
-  time: 0,
-  calories: null,
+  time: "",
+  calories: "",
   ingredients: [],
 };
 

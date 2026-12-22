@@ -1,6 +1,6 @@
 "use client";
 
-import { createRecipe, CreateRecipeParams } from "@/lib/api/clientApi";
+import { createRecipe } from "@/lib/api/clientApi";
 import ImagePicker from "../ImagePicker/ImagePicker";
 import css from "./AddRecipeForm.module.css";
 import { useEffect, useState } from "react";
@@ -12,15 +12,32 @@ import { useRouter } from "next/navigation";
 import axios from "axios";
 import Loader from "../Loader/Loader";
 import FormikField from "./FormikField";
+import { Category, Ingredient } from "@/types/recipe";
+import FormikSelect from "./FormikSelect";
 
-const initialValues: CreateRecipeParams = {
+export interface FormValues {
+  title: string;
+  category: string;
+  area: string;
+  instructions: string;
+  description: string;
+  time: string;
+  calories: string;
+  ingredients: {
+    _id: string;
+    id: string;
+    measure: string;
+  }[];
+}
+
+const initialValues: FormValues = {
   title: "",
   category: "",
   area: "",
   instructions: "",
   description: "",
-  time: 0,
-  calories: null,
+  time: "",
+  calories: "",
   ingredients: [],
 };
 
@@ -47,12 +64,21 @@ const schema = Yup.object({
     .min(1, "Cooking time must be at least 1 minute")
     .max(1440, "Cooking time cannot exceed 1440 minutes")
     .required("Please enter cooking time"),
+
+  calories: Yup.number()
+    .transform((value, originalValue) => (originalValue === "" ? null : value))
+    .nullable()
+    .integer("Enter a whole number")
+    .min(0, "Calories cannot be negative")
+    .max(5000, "Calories cannot exceed 5000 cals"),
+
+  category: Yup.string().required("Please select a category"),
 });
 
 // Створюємо дочірній компонент, щоб отримати доступ до контексту Formik.
 // useFormikContext не можна використовувати поза провайдером Formik.
 function RecipeDraftSync() {
-  const { values } = useFormikContext<CreateRecipeParams>();
+  const { values } = useFormikContext<FormValues>();
   const setDraft = useRecipeStore(state => state.setDraft);
 
   // Зберігаємо поточні значення форми в Zustand
@@ -63,7 +89,14 @@ function RecipeDraftSync() {
   return null;
 }
 
-export default function AddRecipeForm() {
+interface AddRecipeFormProps {
+  ingredients: Ingredient[];
+  categories: Category[];
+}
+export default function AddRecipeForm({
+  ingredients,
+  categories,
+}: AddRecipeFormProps) {
   const router = useRouter();
   const [file, setFile] = useState<File | null>(null);
 
@@ -72,11 +105,17 @@ export default function AddRecipeForm() {
   const hasHydrated = useRecipeStore(state => state.hasHydrated);
 
   const handleSubmit = async (
-    values: CreateRecipeParams,
-    actions: FormikHelpers<CreateRecipeParams>
+    values: FormValues,
+    actions: FormikHelpers<FormValues>
   ) => {
     try {
-      const response = await createRecipe(values, file);
+      const payload = {
+        ...values,
+        time: Number(values.time),
+        calories:
+          values.calories.trim() === "" ? null : Number(values.calories),
+      };
+      const response = await createRecipe(payload, file);
 
       if (response) {
         clearDraft();
@@ -135,6 +174,27 @@ export default function AddRecipeForm() {
             max={1440}
             step={1}
           />
+
+          <div className={css.calories_box}>
+            <FormikField
+              name="calories"
+              label="Calories"
+              placeholder="150"
+              type="number"
+              max={5000}
+              step={5}
+              className={css.calories}
+            />
+            <FormikSelect
+              name="category"
+              label="Category"
+              options={categories.map(category => ({
+                value: category.name,
+                label: category.name,
+              }))}
+              className={css.category}
+            />
+          </div>
 
           <button type="submit" className={css.button}>
             Publish Recipe
