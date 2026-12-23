@@ -21,7 +21,6 @@ const initialDraft: FormValues = {
   description: "",
   time: "",
   calories: "",
-  ingredientId: "",
   amount: "",
   ingredients: [],
 };
