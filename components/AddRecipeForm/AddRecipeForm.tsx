@@ -149,53 +149,67 @@ export default function AddRecipeForm({
           <h3>Upload Photo</h3>
           <ImagePicker onChangePhoto={setFile} />
         </div>
-        <div className={css.gen_info}>
-          <h3>General Information</h3>
-          <FormikField
-            name="title"
-            label="Recipe Title"
-            placeholder="Enter the name of your recipe"
-          ></FormikField>
 
-          <FormikField
-            name="description"
-            label="Recipe Description"
-            as="textarea"
-            rows={4}
-            placeholder="Enter a brief description of your recipe"
-          />
-
-          <FormikField
-            name="time"
-            label="Cooking time in minutes"
-            placeholder="10"
-            type="number"
-            min={1}
-            max={1440}
-            step={1}
-          />
-
-          <div className={css.calories_box}>
+        <div className={css.main_box}>
+          <section className={css.gen_info}>
+            <h3>General Information</h3>
             <FormikField
-              name="calories"
-              label="Calories"
-              placeholder="150"
+              name="title"
+              label="Recipe Title"
+              placeholder="Enter the name of your recipe"
+            ></FormikField>
+
+            <FormikField
+              name="description"
+              label="Recipe Description"
+              as="textarea"
+              rows={4}
+              placeholder="Enter a brief description of your recipe"
+            />
+
+            <FormikField
+              name="time"
+              label="Cooking time in minutes"
+              placeholder="10"
               type="number"
-              max={5000}
-              step={5}
-              className={css.calories}
+              min={1}
+              max={1440}
+              step={1}
             />
-            <FormikSelect
-              name="category"
-              label="Category"
-              options={categories.map(category => ({
-                value: category.name,
-                label: category.name,
-              }))}
-              className={css.category}
-            />
-          </div>
+
+            <div className={css.calories_box}>
+              <FormikField
+                name="calories"
+                label="Calories"
+                placeholder="150"
+                type="number"
+                max={5000}
+                step={5}
+                className={css.calories}
+              />
+              <FormikSelect
+                name="category"
+                label="Category"
+                options={categories.map(category => ({
+                  value: category.name,
+                  label: category.name,
+                }))}
+                className={css.category}
+              />
+            </div>
+          </section>
           <IngredientsSection ingredientsList={ingredients} />
+
+          <section className={css.instructions}>
+            <h3>Instructions</h3>
+            <FormikField
+              name="instructions"
+              label=""
+              as="textarea"
+              rows={4}
+              placeholder="Enter a text"
+            />
+          </section>
 
           <button type="submit" className={css.button}>
             Publish Recipe

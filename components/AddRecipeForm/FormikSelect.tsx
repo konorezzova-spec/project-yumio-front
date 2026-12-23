@@ -35,24 +35,28 @@ export default function FormikSelect({
     <label htmlFor={fieldId} className={css.label}>
       {label}
 
-      <select
-        {...field}
-        id={fieldId}
-        disabled={disabled}
-        className={`${css.select} ${hasError ? css.error : ""} ${className}`}
-        aria-invalid={Boolean(hasError)}
-        aria-describedby={hasError ? `${fieldId}-error` : undefined}
-      >
-        <option value="" disabled>
-          {placeholder}
-        </option>
-
-        {options.map(option => (
-          <option key={option.value} value={option.value}>
-            {option.label}
+      <div className={css.select_wrapper}>
+        <select
+          {...field}
+          id={fieldId}
+          disabled={disabled}
+          className={`${css.select} ${
+            !field.value ? css.placeholder : ""
+          } ${hasError ? css.error : ""} ${className}`}
+          aria-invalid={Boolean(hasError)}
+          aria-describedby={hasError ? `${fieldId}-error` : undefined}
+        >
+          <option value="" disabled>
+            {placeholder}
           </option>
-        ))}
-      </select>
+
+          {options.map(option => (
+            <option key={option.value} value={option.value}>
+              {option.label}
+            </option>
+          ))}
+        </select>
+      </div>
 
       {hasError && (
         <span id={`${fieldId}-error`} className={css.error_message}>

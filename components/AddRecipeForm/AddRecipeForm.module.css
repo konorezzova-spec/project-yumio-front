@@ -19,6 +19,13 @@
   }
 }
 
+.main_box {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  width: 100%;
+}
+
 .gen_info {
   display: flex;
   flex-direction: column;
