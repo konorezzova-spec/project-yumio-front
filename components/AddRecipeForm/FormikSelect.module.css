@@ -1,0 +1,86 @@
+.label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-weight: 400;
+  font-size: 18px;
+  width: 100%;
+}
+
+.select_wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.select {
+  width: 100%;
+  border: 1px solid var(--light-gray);
+  border-radius: 8px;
+  padding: 12px;
+  background-color: var(--white);
+  color: var(--black);
+  cursor: pointer;
+  transition:
+    border-color 0.3s ease-in-out,
+    box-shadow 0.3s ease-in-out;
+
+  /* прибрали нативну стрілку */
+  appearance: none;
+  -webkit-appearance: none;
+
+  &:hover:not(:disabled) {
+    border-color: var(--light-brown);
+  }
+
+  &:focus {
+    outline: none;
+    border-color: var(--light-brown);
+    box-shadow: 0 0 0 4px rgba(78, 70, 180, 0.2);
+  }
+
+  &:disabled {
+    background-color: var(--light-gray);
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+}
+/* Колір плейсхолдера */
+.placeholder {
+  color: var(--gray-3);
+}
+
+/* Кастомна стрілочка */
+.select_wrapper::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 16px;
+  width: 24px;
+  height: 24px;
+  transform: translateY(-50%);
+
+  background-color: currentColor;
+
+  mask: url("/select.svg") no-repeat center / contain;
+  -webkit-mask: url("/select.svg") no-repeat center / contain;
+
+  pointer-events: none;
+}
+
+.error {
+  border-color: var(--red);
+}
+
+.error::placeholder {
+  color: var(--red);
+}
+
+.error:focus {
+  box-shadow: 0 0 0 4px rgba(220, 69, 69, 0.15);
+}
+
+.error_message {
+  font-weight: 400;
+  font-size: 12px;
+  color: var(--red);
+}

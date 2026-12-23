@@ -10,7 +10,6 @@ export interface Recipe {
   time: number;
   calories: number | null;
   ingredients: {
-    _id: string;
     id: string;
     measure: string;
   }[];

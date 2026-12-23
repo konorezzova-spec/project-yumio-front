@@ -17,11 +17,13 @@
       font-size: 32px;
     }
   }
-  span {
-    font-weight: 400;
-    font-size: 12px;
-    color: var(--red);
-  }
+}
+
+.main_box {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  width: 100%;
 }
 
 .gen_info {
@@ -29,59 +31,6 @@
   flex-direction: column;
   gap: 24px;
   width: 100%;
-}
-
-.label {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  font-weight: 400;
-  font-size: 18px;
-}
-
-.input {
-  width: 100%;
-  /* max-width: 361px; */
-  border: 1px solid var(--light-gray);
-  border-radius: 8px;
-  padding: 12px;
-  background-color: var(--white);
-  color: var(--black);
-  transition:
-    border-color 0.3s ease-in-out,
-    box-shadow 0.3s ease-in-out;
-
-  &::placeholder {
-    color: var(--gray-3);
-  }
-
-  &:hover:not(:disabled) {
-    border-color: var(--light-brown);
-  }
-
-  &:focus {
-    outline: none;
-    border-color: var(--light-brown);
-    box-shadow: 0 0 0 4px rgba(78, 70, 180, 0.2);
-  }
-
-  &:disabled {
-    background-color: var(--light-gray);
-    cursor: not-allowed;
-    opacity: 0.6;
-  }
-
-  &.error {
-    border-color: var(--red);
-  }
-
-  &.error::placeholder {
-    color: var(--red);
-  }
-
-  &.error:focus {
-    box-shadow: 0 0 0 4px rgba(220, 69, 69, 0.15);
-  }
 }
 
 .button {
@@ -111,4 +60,20 @@
     0 0 0 6px rgba(78, 70, 180, 0.12),
     0 0 0 2px var(--white);
   background-color: var(--light-brown);
+}
+
+.calories_box {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 24px;
+  @media screen and (min-width: 768px) {
+    flex-direction: row;
+  }
+}
+.calories {
+  width: 50%;
+}
+.category {
+  width: 50%;
 }

@@ -1,0 +1,85 @@
+.label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-weight: 400;
+  font-size: 18px;
+  width: 100%;
+}
+
+.input {
+  width: 100%;
+  border: 1px solid var(--light-gray);
+  border-radius: 8px;
+  padding: 12px;
+  background-color: var(--white);
+  color: var(--black);
+  transition:
+    border-color 0.3s ease-in-out,
+    box-shadow 0.3s ease-in-out;
+  @media screen and (min-width: 768px) {
+    width: 431px;
+  }
+  @media screen and (min-width: 1440px) {
+    width: 491px;
+  }
+
+  &::placeholder {
+    color: var(--gray-3);
+  }
+
+  &:hover:not(:disabled) {
+    border-color: var(--light-brown);
+  }
+
+  &:focus {
+    outline: none;
+    border-color: var(--light-brown);
+    box-shadow: 0 0 0 4px rgba(78, 70, 180, 0.2);
+  }
+
+  &:disabled {
+    background-color: var(--light-gray);
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+}
+
+.dropdown {
+  width: 100%;
+  max-height: 220px;
+  overflow-y: auto;
+
+  list-style: none;
+
+  background-color: var(--white);
+  border: 1px solid var(--light-gray);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+
+  li {
+    width: 100%;
+  }
+}
+
+.option {
+  width: 100%;
+  padding: 4px 14px;
+  text-align: left;
+  background-color: var(--white);
+  justify-content: flex-start;
+
+  transition: background-color 0.3s ease-in-out;
+}
+
+.option:hover {
+  background-color: var(--light-gray);
+}
+
+/* повністю приховати смугу прокручування, але залишити можливість прокручувати список: */
+.dropdown {
+  scrollbar-width: none; /* Firefox */
+}
+.dropdown::-webkit-scrollbar {
+  display: none; /* Chrome, Safari */
+}

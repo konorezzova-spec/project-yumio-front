@@ -51,7 +51,7 @@ export default async function RecipeViewPage({ params }: RecipePageProps) {
   );
 
   const recipeIngredients = recipe.ingredients.map(item => ({
-    _id: item._id,
+    _id: item.id,
     name: ingredientsMap.get(item.id),
     measure: item.measure,
   }));
