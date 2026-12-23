@@ -3,9 +3,10 @@
 import { Ingredient } from "@/types/recipe";
 import { FieldArray, useFormikContext } from "formik";
 import { FormValues } from "../AddRecipeForm";
-import FormikSelect from "../FormikSelect";
 import FormikField from "../FormikField";
 import css from "./IngredientsSection.module.css";
+import { useState } from "react";
+import AutoSearch from "./AutoSearch";
 
 interface IngredientsSectionProps {
   ingredientsList: Ingredient[];
@@ -16,15 +17,17 @@ export default function IngredientsSection({
 }: IngredientsSectionProps) {
   const { values, setFieldValue } = useFormikContext<FormValues>();
 
-  const selectedIngredient = ingredientsList.find(
-    ingredient => ingredient._id === values.ingredientId
-  );
-
+  //   const selectedIngredient = ingredientsList.find(
+  //     ingredient => ingredient._id === values.ingredientId
+  //   );
+  const [selectedIngredient, setSelectedIngredient] =
+    useState<Ingredient | null>(null);
+  const [autocompleteKey, setAutocompleteKey] = useState(0);
   return (
     <section className={css.section}>
       <h3>Ingredients</h3>
       <div className={css.inputs}>
-        <FormikSelect
+        {/* <FormikSelect
           name="ingredientId"
           label="Name"
           options={ingredientsList.map(ingredient => ({
@@ -33,6 +36,11 @@ export default function IngredientsSection({
           }))}
           placeholder="Ingredient"
           className={css.select}
+        /> */}
+        <AutoSearch
+          key={autocompleteKey}
+          ingredients={ingredientsList}
+          onSelect={setSelectedIngredient}
         />
 
         <FormikField
@@ -59,7 +67,10 @@ export default function IngredientsSection({
                   measure: values.amount.trim(),
                 });
 
-                setFieldValue("ingredientId", "");
+                // setFieldValue("ingredientId", "");
+                // setFieldValue("amount", "");
+                setSelectedIngredient(null);
+                setAutocompleteKey(key => key + 1);
                 setFieldValue("amount", "");
               }}
             >

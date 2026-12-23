@@ -24,7 +24,7 @@ export interface FormValues {
   description: string;
   time: string;
   calories: string;
-  ingredientId: string;
+  //   ingredientId: string;
   amount: string;
   ingredients: {
     id: string;
@@ -40,7 +40,7 @@ const initialValues: FormValues = {
   description: "",
   time: "",
   calories: "",
-  ingredientId: "",
+  //   ingredientId: "",
   amount: "",
   ingredients: [],
 };
