@@ -19,7 +19,7 @@ import IngredientsSection from "./IngredientsSection/IngredientsSection";
 export interface FormValues {
   title: string;
   category: string;
-  area: string;
+  // area: string;
   instructions: string;
   description: string;
   time: string;
@@ -35,7 +35,7 @@ export interface FormValues {
 const initialValues: FormValues = {
   title: "",
   category: "",
-  area: "",
+  // area: "",
   instructions: "",
   description: "",
   time: "",
@@ -49,13 +49,13 @@ const schema = Yup.object({
   title: Yup.string()
     .trim()
     .min(2, "Title must be at least 2 characters")
-    .max(20, "Title is too long!")
+    .max(50, "Title is too long!")
     .required("Please enter title."),
 
   description: Yup.string()
     .trim()
     .min(2, "Description must be at least 2 characters")
-    .max(100, "Description is too long!")
+    .max(1000, "Description is too long!")
     .required("Please enter description."),
 
   time: Yup.number()

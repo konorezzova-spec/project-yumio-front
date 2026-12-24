@@ -37,7 +37,7 @@ export type CreateRecipeParams = Pick<
   Recipe,
   | "title"
   | "category"
-  | "area"
+  // | "area"
   | "instructions"
   | "description"
   | "time"
@@ -53,15 +53,17 @@ export const createRecipe = async (
 
   formData.append("title", recipe.title);
   formData.append("category", String(recipe.category));
-  formData.append("area", String(recipe.area));
+  // formData.append("area", String(recipe.area));
   formData.append("instructions", String(recipe.instructions));
   formData.append("description", recipe.description);
   formData.append("time", String(recipe.time));
-  formData.append("calories", String(recipe.calories));
+  if (recipe.calories !== null && recipe.calories !== undefined) {
+    formData.append("calories", String(recipe.calories));
+  }
   formData.append("ingredients", JSON.stringify(recipe.ingredients));
 
   if (photo) {
-    formData.append("file", photo);
+    formData.append("thumb", photo);
   }
 
   const { data } = await nextServer.post("/me/recipes", formData);
@@ -127,29 +129,6 @@ export const getMe = async () => {
   return data;
 };
 
-export interface UpdateUserRequest {
-  name?: string;
-  avatar?: string;
-}
-
-export const updateMe = async (payload: UpdateUserRequest) => {
-  const res = await nextServer.patch<User>("/users/me", payload);
-  return res.data;
-};
-// export const updateMe = async (name: string) => {
-//   const { data } = await nextServer.patch<User>("/users/me", {
-//     name: name,
-//   });
-//   return data;
-// };
-
-export const uploadImage = async (file: File): Promise<string> => {
-  const formData = new FormData();
-  formData.append("file", file);
-  const { data } = await nextServer.post("/upload", formData);
-  return data.url;
-};
-
 type FavoriteResponse = {
   message: string;
   favoritesCount: number;
@@ -178,4 +157,23 @@ export const removeFromFavorites = async (
     `/favorites/${id}`
   );
   return data;
+};
+
+// попередній код...
+
+export type UpdateUserRequest = {
+  name?: string;
+  avatar?: string;
+};
+
+export const updateMe = async (payload: UpdateUserRequest) => {
+  const res = await nextServer.put<User>("/auth/me", payload);
+  return res.data;
+};
+
+export const uploadImage = async (file: File): Promise<string> => {
+  const formData = new FormData();
+  formData.append("file", file);
+  const { data } = await nextServer.post("/upload", formData);
+  return data.url;
 };

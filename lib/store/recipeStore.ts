@@ -16,7 +16,7 @@ interface RecipeDraftStore {
 const initialDraft: FormValues = {
   title: "",
   category: "",
-  area: "",
+  // area: "",
   instructions: "",
   description: "",
   time: "",

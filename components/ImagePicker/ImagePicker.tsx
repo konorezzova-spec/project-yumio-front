@@ -34,7 +34,7 @@ export default function ImagePicker({
       return;
     }
     // Перевіряємо розмір файлу (максимум 5MB)
-    if (file.size > 5 * 1024 * 1024) {
+    if (file.size > 2 * 1024 * 1024) {
       setError("Max file size 5MB");
       e.target.value = "";
       return;
