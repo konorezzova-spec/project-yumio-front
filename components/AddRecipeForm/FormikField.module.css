@@ -8,6 +8,7 @@
 }
 
 .input {
+  display: block;
   width: 100%;
   border: 1px solid var(--light-gray);
   border-radius: 8px;
