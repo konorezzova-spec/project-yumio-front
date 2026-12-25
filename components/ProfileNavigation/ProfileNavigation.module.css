@@ -1,0 +1,23 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.wrapper {
+  display: flex;
+  gap: 38px;
+}
+
+.link {
+  padding: 0 0 4px;
+  font-family: var(--font-family);
+  font-weight: 600;
+  font-size: 18px;
+  color: var(--black);
+}
+
+.active {
+  border-bottom: 1px solid var(--black);
+  padding: 0 0 4px;
+}

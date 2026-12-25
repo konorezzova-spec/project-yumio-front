@@ -16,19 +16,9 @@ import { connection } from "next/server";
 
 const SITE_URL = process.env.SITE_URL || "/";
 
-interface ManePageProps {
-  params: Promise<{
-    slug: string[];
-  }>;
-  searchParams: Promise<{
-    ingredient?: string;
-    // time?: string;
-  }>;
-}
-
 export async function generateMetadata({
   params,
-}: ManePageProps): Promise<Metadata> {
+}: MainPageProps): Promise<Metadata> {
   const { slug } = await params;
   return {
     metadataBase: new URL(SITE_URL),
@@ -60,14 +50,23 @@ export async function generateMetadata({
   };
 }
 
-export default function RecipesPage({ params, searchParams }: ManePageProps) {
+interface MainPageProps {
+  params: Promise<{
+    slug: string[];
+  }>;
+  searchParams: Promise<{
+    ingredient?: string;
+  }>;
+}
+
+export default function MainPage({ params, searchParams }: MainPageProps) {
   return (
     <Suspense fallback={<Loader />}>
-      <RecipesContent params={params} searchParams={searchParams} />
+      <MainPageContent params={params} searchParams={searchParams} />
     </Suspense>
   );
 }
-async function RecipesContent({ params, searchParams }: ManePageProps) {
+async function MainPageContent({ params, searchParams }: MainPageProps) {
   await connection();
   const { slug } = await params;
   const { ingredient } = await searchParams;
