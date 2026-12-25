@@ -1,0 +1,29 @@
+.button {
+  background-color: var(--red);
+  border: none;
+  border-radius: 8px;
+  padding: 8px;
+  width: 40px;
+  height: 40px;
+  color: var(--black);
+
+  transition:
+    border 0.3s ease-in-out,
+    background-color 0.3s ease-in-out;
+}
+
+.button:hover,
+.button:focus {
+  background-color: var(--brown);
+}
+
+.button:active {
+  box-shadow:
+    0 0 0 2px rgba(78, 70, 180, 0.12),
+    0 0 0 2px var(--white);
+}
+
+.icon {
+  fill: transparent;
+  stroke: var(--white);
+}
