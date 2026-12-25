@@ -3,12 +3,11 @@
 import Link from "next/link";
 import css from "./ProfileNavigation.module.css";
 import { usePathname } from "next/navigation";
-import Container from "../Container/Container";
 
 export default function ProfileNavigation() {
   const pathname = usePathname();
   return (
-    <Container className={css.section}>
+    <section className={css.section}>
       <h1>My profile</h1>
       <div className={css.wrapper}>
         <Link
@@ -24,6 +23,6 @@ export default function ProfileNavigation() {
           Saved Recipes
         </Link>
       </div>
-    </Container>
+    </section>
   );
 }

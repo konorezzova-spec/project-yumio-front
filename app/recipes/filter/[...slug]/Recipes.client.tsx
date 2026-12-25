@@ -12,6 +12,7 @@ import RecipesList from "@/components/RecipesList/RecipesList";
 import { Category, Ingredient } from "@/types/recipe";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import SearchNotFound from "@/components/SearchNotFound/SearchNotFound";
+import Container from "@/components/Container/Container";
 
 interface RecipesClientProps {
   categories: Category[];
@@ -69,27 +70,27 @@ export default function RecipesClient({
   return (
     <>
       <SearchBox onSubmit={updateSearchQuery} />
-      {isSuccess && (
-        <Filters
-          total={data.totalItems}
-          categories={categories}
-          currentCategory={category}
-          ingredients={ingredients}
-        />
-      )}
+      <Container>
+        {isSuccess && (
+          <Filters
+            total={data.totalItems}
+            categories={categories}
+            currentCategory={category}
+            ingredients={ingredients}
+          />
+        )}
+        {data && data.recipes.length > 0 && (
+          <RecipesList recipes={data.recipes} />
+        )}
 
-      {data && data.recipes.length > 0 && (
-        <RecipesList recipes={data.recipes} />
-      )}
-
-      {isSuccess && totalPages > 1 && (
-        <Pagination
-          totalPages={totalPages}
-          currentPage={currentPage}
-          onPageChange={setCurrentPage}
-        />
-      )}
-
+        {isSuccess && totalPages > 1 && (
+          <Pagination
+            totalPages={totalPages}
+            currentPage={currentPage}
+            onPageChange={setCurrentPage}
+          />
+        )}
+      </Container>
       {isLoading && <Loader />}
       {isError && <ErrorMessage message={error.message} />}
       {data && data.recipes.length === 0 && <SearchNotFound />}
