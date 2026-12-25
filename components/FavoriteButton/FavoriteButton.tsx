@@ -60,7 +60,6 @@ export default function FavoriteButton({
       setShowError(true);
       return;
     }
-
     mutate(initialIsFavorite ? "remove" : "add");
   };
 

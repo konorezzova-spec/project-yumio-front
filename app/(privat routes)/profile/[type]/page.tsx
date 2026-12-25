@@ -12,7 +12,7 @@ import ErrorMessage from "@/components/ErrorMessage/ErrorMessage";
 import SearchNotFound from "@/components/SearchNotFound/SearchNotFound";
 
 export default function ProfilePage() {
-  const { type } = useParams();
+  const { type } = useParams<{ type: string }>();
 
   const { data, isLoading, isError, error } = useQuery({
     queryKey: type === "favorites" ? ["Favorites"] : ["OwnRecipes"],
@@ -25,7 +25,7 @@ export default function ProfilePage() {
     <Container className={css.section}>
       <ProfileNavigation />
       {data && data.recipes.length > 0 && (
-        <RecipesList recipes={data.recipes} />
+        <RecipesList recipes={data.recipes} type={type} />
       )}
       {isLoading && <Loader />}
       {isError && <ErrorMessage message={error.message} />}
