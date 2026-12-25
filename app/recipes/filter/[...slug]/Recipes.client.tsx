@@ -77,8 +77,6 @@ export default function RecipesClient({
           ingredients={ingredients}
         />
       )}
-      {isLoading && <Loader />}
-      {isError && <ErrorMessage message={error.message} />}
 
       {data && data.recipes.length > 0 && (
         <RecipesList recipes={data.recipes} />
@@ -92,6 +90,8 @@ export default function RecipesClient({
         />
       )}
 
+      {isLoading && <Loader />}
+      {isError && <ErrorMessage message={error.message} />}
       {data && data.recipes.length === 0 && <SearchNotFound />}
     </>
   );

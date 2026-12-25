@@ -81,6 +81,7 @@ export const deleteRecipe = async (id: RecipeId): Promise<Recipe> => {
 type RecipeWithFavoriteStatus = Recipe & {
   isFavorite: boolean;
 };
+
 export const fetchRecipeById = async (
   id: RecipeId
 ): Promise<RecipeWithFavoriteStatus> => {
@@ -129,38 +130,6 @@ export const getMe = async () => {
   return data;
 };
 
-type FavoriteResponse = {
-  message: string;
-  favoritesCount: number;
-};
-export const addToFavorites = async (
-  recipeId: string
-): Promise<FavoriteResponse> => {
-  const { data } = await nextServer.post(`/favorites/${recipeId}`);
-
-  return data;
-};
-
-export const fetchFavorites = async (): Promise<Recipe[]> => {
-  const { data } = await nextServer.get<Recipe[]>("/favorites");
-  return data;
-};
-
-export type RemoveFavoritesResponse = {
-  message: string;
-  favoritesCount: number;
-};
-export const removeFromFavorites = async (
-  id: RecipeId
-): Promise<RemoveFavoritesResponse> => {
-  const { data } = await nextServer.delete<RemoveFavoritesResponse>(
-    `/favorites/${id}`
-  );
-  return data;
-};
-
-// попередній код...
-
 export type UpdateUserRequest = {
   name?: string;
   avatar?: string;
@@ -176,4 +145,44 @@ export const uploadImage = async (file: File): Promise<string> => {
   formData.append("file", file);
   const { data } = await nextServer.post("/upload", formData);
   return data.url;
+};
+type FavoriteResponse = {
+  message: string;
+  favoritesCount: number;
+};
+export const addToFavorites = async (
+  recipeId: string
+): Promise<FavoriteResponse> => {
+  const { data } = await nextServer.post(`/favorites/${recipeId}`);
+
+  return data;
+};
+
+export const fetchFavorites = async (): Promise<RecipesHttpResponse> => {
+  const { data } = await nextServer.get<Recipe[]>("/favorites");
+  return {
+    recipes: data,
+    page: 1,
+    perPage: data.length,
+    totalPages: 1,
+    totalItems: data.length,
+  };
+};
+
+export type RemoveFavoritesResponse = {
+  message: string;
+  favoritesCount: number;
+};
+export const removeFromFavorites = async (
+  id: RecipeId
+): Promise<RemoveFavoritesResponse> => {
+  const { data } = await nextServer.delete<RemoveFavoritesResponse>(
+    `/favorites/${id}`
+  );
+  return data;
+};
+
+export const fetchOwnRecipes = async (): Promise<RecipesHttpResponse> => {
+  const { data } = await nextServer.get<RecipesHttpResponse>("/me/recipes");
+  return data;
 };
