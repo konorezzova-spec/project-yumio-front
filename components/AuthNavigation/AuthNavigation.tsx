@@ -27,9 +27,9 @@ export default function AuthNavigation({ onClick }: AuthNavigationProps) {
         <>
           <li className={css.navItem}>
             <Link
-              href="/profile"
+              href="/profile/own"
               prefetch={false}
-              className={`${css.navLink} ${pathname === "/profile" ? css.active : ""}`}
+              className={`${css.navLink} ${pathname.startsWith("/profile") ? css.active : ""}`}
               onClick={onClick}
             >
               My Profile

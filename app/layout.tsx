@@ -49,7 +49,7 @@ type Props = LayoutProps<"/"> & {
 
 export default async function RootLayout({ children, modal }: Props) {
   return (
-    <html lang="uk" className={`${montserrat.variable} ${dm.variable}`}>
+    <html lang="en" className={`${montserrat.variable} ${dm.variable}`}>
       <body className={css.body}>
         <TanStackProvider>
           <AuthProvider>
