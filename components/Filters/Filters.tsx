@@ -76,7 +76,7 @@ export default function Filters({
   };
 
   return (
-    <Container className={css.filter_container}>
+    <section className={css.filter_container}>
       {search ? (
         <h2>Search Results for &quot;{search}&quot;</h2>
       ) : (
@@ -185,6 +185,6 @@ export default function Filters({
           </Form>
         </div>
       </Formik>
-    </Container>
+    </section>
   );
 }

@@ -16,6 +16,7 @@ export interface Recipe {
   createdAt: Date;
   updatedAt: Date;
   isFavorite: boolean;
+  favoritesCount: number;
 }
 
 export interface Ingredient {

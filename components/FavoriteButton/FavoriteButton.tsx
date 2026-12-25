@@ -38,10 +38,14 @@ export default function FavoriteButton({
       toast.success(data.message);
 
       // Інвалідуємо кеш TanStack Query та оновлюємо активні запити
-      await queryClient.invalidateQueries({
-        queryKey: ["Recipes"],
-      });
-
+      await Promise.all([
+        queryClient.invalidateQueries({
+          queryKey: ["Recipes"],
+        }),
+        queryClient.invalidateQueries({
+          queryKey: ["Favorites"],
+        }),
+      ]);
       // Оновлюємо серверні компоненти Next.js
       router.refresh();
     },

@@ -44,7 +44,7 @@ export default function RecipeCard({ item }: RecipeItemProps) {
         </div>
 
         <p className={css.description}>{item.description}</p>
-        <p className={css.description}>{item.area}</p>
+        <p className={css.description}>{item.area ? item.area : "No area"} </p>
 
         <div className={css.btn_group}>
           <button
