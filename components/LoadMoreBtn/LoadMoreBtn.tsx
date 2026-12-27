@@ -1,9 +1,21 @@
 import css from "./LoadMoreBtn.module.css";
 
-export default function LoadMoreBtn() {
-  function handleSubmit() {}
+interface LoadMoreBtnProps {
+  fetchNextPage: () => void;
+  isFetchingNextPage: boolean;
+}
+
+export default function LoadMoreBtn({
+  fetchNextPage,
+  isFetchingNextPage,
+}: LoadMoreBtnProps) {
   return (
-    <button type="button" onClick={handleSubmit} className={css.button}>
+    <button
+      type="button"
+      className={css.button}
+      onClick={fetchNextPage}
+      disabled={isFetchingNextPage}
+    >
       Load More
     </button>
   );

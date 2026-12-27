@@ -190,7 +190,11 @@ export const removeFromFavorites = async (
   return data;
 };
 
-export const fetchOwnRecipes = async (): Promise<RecipesHttpResponse> => {
-  const { data } = await nextServer.get<RecipesHttpResponse>("/me/recipes");
+export const fetchOwnRecipes = async (
+  fetchParams: fetchParams
+): Promise<RecipesHttpResponse> => {
+  const { data } = await nextServer.get<RecipesHttpResponse>("/me/recipes", {
+    params: fetchParams,
+  });
   return data;
 };

@@ -7,7 +7,12 @@ import { logErrorResponse } from "../../_utils/utils";
 export async function GET(request: NextRequest) {
   try {
     const cookieStore = await cookies();
+    const page = Number(request.nextUrl.searchParams.get("page") ?? 1);
     const res = await api.get("/me/recipes", {
+      params: {
+        page,
+        perPage: 12,
+      },
       headers: { Cookie: cookieStore.toString() },
     });
     return NextResponse.json(res.data, { status: res.status });
