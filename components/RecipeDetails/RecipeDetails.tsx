@@ -48,8 +48,7 @@ export default function RecipeDetails({
                 {recipe.time} minutes
               </li>
               <li className={css.gen_info_item}>
-                <span>Caloric content: </span>
-                Approximately - kcal per serving
+                <span>Caloric content: </span>-
               </li>
             </ul>
           </div>

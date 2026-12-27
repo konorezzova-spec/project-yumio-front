@@ -3,7 +3,7 @@
 import Container from "@/components/Container/Container";
 import css from "./ProfilePage.module.css";
 import ProfileNavigation from "@/components/ProfileNavigation/ProfileNavigation";
-import { useQuery } from "@tanstack/react-query";
+import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
 import RecipesList from "@/components/RecipesList/RecipesList";
 import {
   fetchCategories,
@@ -16,6 +16,8 @@ import Loader from "@/components/Loader/Loader";
 import ErrorMessage from "@/components/ErrorMessage/ErrorMessage";
 import SearchNotFound from "@/components/SearchNotFound/SearchNotFound";
 import Filters from "@/components/Filters/Filters";
+import LoadMoreBtn from "@/components/LoadMoreBtn/LoadMoreBtn";
+import { Recipe } from "@/types/recipe";
 
 export default function ProfilePage() {
   const { type } = useParams<{ type: string }>();
@@ -33,35 +35,56 @@ export default function ProfilePage() {
     queryFn: fetchIngredients,
   });
 
-  const { data, isLoading, isError, error } = useQuery({
-    queryKey:
+  const {
+    data,
+    isLoading,
+    isError,
+    error,
+    fetchNextPage,
+    hasNextPage,
+    isFetchingNextPage,
+  } = useInfiniteQuery({
+    queryKey: [
       type === "favorites"
         ? ["Favorites", { page: 1, perPage: 12, category, ingredient }]
-        : ["OwnRecipes"],
-
-    queryFn: () =>
+        : ["OwnRecipes", { page: 1, perPage: 12 }],
+    ],
+    initialPageParam: 1,
+    retry: 1,
+    queryFn: ({ pageParam }) =>
       type === "favorites"
-        ? fetchFavorites({ page: 1, perPage: 12, category, ingredient })
-        : fetchOwnRecipes(),
+        ? fetchFavorites({ page: pageParam, perPage: 12, category, ingredient })
+        : fetchOwnRecipes({ page: pageParam, perPage: 12 }),
+    getNextPageParam: lastPage =>
+      lastPage.page < lastPage.totalPages ? lastPage.page + 1 : undefined,
   });
+
+  // Усі завантажені
+  const recipes: Recipe[] = data?.pages.flatMap(page => page.recipes) ?? [];
+  // Усі існуючі
+  const totalItems = data?.pages[0]?.totalItems ?? 0;
 
   return (
     <Container className={css.section}>
       <ProfileNavigation />
       {data && categories && ingredients && type === "favorites" && (
         <Filters
-          total={data.totalItems}
+          total={totalItems}
           categories={categories}
           ingredients={ingredients}
           currentCategory={category}
         />
       )}
-      {data && data.recipes.length > 0 && (
-        <RecipesList recipes={data.recipes} type={type} />
+      {recipes.length > 0 && <RecipesList recipes={recipes} type={type} />}
+      {hasNextPage && (
+        <LoadMoreBtn
+          fetchNextPage={fetchNextPage}
+          isFetchingNextPage={isFetchingNextPage}
+        />
       )}
       {isLoading && <Loader />}
       {isError && <ErrorMessage message={error.message} />}
-      {data && data.recipes.length === 0 && <SearchNotFound />}
+      {recipes.length === 0 && <SearchNotFound />}
     </Container>
   );
 }
