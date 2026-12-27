@@ -1,12 +1,12 @@
 import Container from "@/components/Container/Container";
 import css from "./AddRecopePage.module.css";
 import AddRecipeForm from "@/components/AddRecipeForm/AddRecipeForm";
-import { fetchCategories, fetchingredients } from "@/lib/api/serverApi";
+import { fetchCategories, fetchIngredients } from "@/lib/api/serverApi";
 
 export default async function AddRecipePage() {
   const [categories, ingredients] = await Promise.all([
     fetchCategories(),
-    fetchingredients(),
+    fetchIngredients(),
   ]);
   return (
     <Container className={css.container}>

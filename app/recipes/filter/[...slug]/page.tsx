@@ -5,7 +5,7 @@ import {
 } from "@tanstack/react-query";
 import {
   fetchCategories,
-  fetchingredients,
+  fetchIngredients,
   fetchRecipes,
 } from "@/lib/api/serverApi";
 import RecipesClient from "./Recipes.client";
@@ -74,9 +74,17 @@ async function MainPageContent({ params, searchParams }: MainPageProps) {
   const category = slug[0] === "all" ? undefined : slug[0];
   const queryClient = new QueryClient();
 
-  const [categories, ingredients] = await Promise.all([
-    fetchCategories(),
-    fetchingredients(),
+  await Promise.all([
+    queryClient.query({
+      queryKey: ["Categories"],
+      queryFn: fetchCategories,
+      staleTime: 60 * 60 * 1000,
+    }),
+    queryClient.query({
+      queryKey: ["Ingredients"],
+      queryFn: fetchIngredients,
+      staleTime: 60 * 60 * 1000,
+    }),
     queryClient
       .query({
         queryKey: [
@@ -101,8 +109,8 @@ async function MainPageContent({ params, searchParams }: MainPageProps) {
       <HydrationBoundary state={dehydrate(queryClient)}>
         <RecipesClient
           category={category}
-          categories={categories}
-          ingredients={ingredients}
+          // categories={categories}
+          // ingredients={ingredients}
           ingredient={ingredient}
         />
       </HydrationBoundary>

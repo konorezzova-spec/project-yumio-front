@@ -1,4 +1,4 @@
-import { fetchingredients, fetchRecipeById } from "@/lib/api/serverApi";
+import { fetchIngredients, fetchRecipeById } from "@/lib/api/serverApi";
 import type { Metadata } from "next";
 import NotFound from "@/app/(privat routes)/profile/not-found";
 import RecipeDetails from "@/components/RecipeDetails/RecipeDetails";
@@ -41,7 +41,7 @@ export default async function RecipeViewPage({ params }: RecipePageProps) {
 
   const [recipe, ingredients] = await Promise.all([
     fetchRecipeById(id),
-    fetchingredients(),
+    fetchIngredients(),
   ]);
 
   if (!recipe) return <NotFound />;

@@ -5,26 +5,29 @@ import { useQuery, keepPreviousData } from "@tanstack/react-query";
 import SearchBox from "@/components/SearchBox/SearchBox";
 import Loader from "@/components/Loader/Loader";
 import ErrorMessage from "@/components/ErrorMessage/ErrorMessage";
-import { fetchRecipes } from "@/lib/api/clientApi";
+import {
+  fetchRecipes,
+  fetchCategories,
+  fetchIngredients,
+} from "@/lib/api/clientApi";
 import Pagination from "@/components/Pagination/Pugination";
 import Filters from "@/components/Filters/Filters";
 import RecipesList from "@/components/RecipesList/RecipesList";
-import { Category, Ingredient } from "@/types/recipe";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import SearchNotFound from "@/components/SearchNotFound/SearchNotFound";
 import Container from "@/components/Container/Container";
 
 interface RecipesClientProps {
-  categories: Category[];
   category: undefined | string;
-  ingredients: Ingredient[];
   ingredient?: string;
+  // categories: Category[];
+  // ingredients: Ingredient[];
 }
 
 export default function RecipesClient({
   category,
-  categories,
-  ingredients,
+  // categories,
+  // ingredients,
   ingredient,
 }: RecipesClientProps) {
   const router = useRouter();
@@ -33,6 +36,15 @@ export default function RecipesClient({
   const searchQuery = searchParams.get("search") ?? "";
   const [currentPage, setCurrentPage] = useState(1);
 
+  const { data: categories } = useQuery({
+    queryKey: ["Categories"],
+    queryFn: fetchCategories,
+  });
+
+  const { data: ingredients } = useQuery({
+    queryKey: ["Ingredients"],
+    queryFn: fetchIngredients,
+  });
   const { data, error, isLoading, isError, isSuccess } = useQuery({
     queryKey: [
       "Recipes",
@@ -71,7 +83,7 @@ export default function RecipesClient({
     <>
       <SearchBox onSubmit={updateSearchQuery} />
       <Container>
-        {isSuccess && (
+        {isSuccess && categories && ingredients && (
           <Filters
             total={data.totalItems}
             categories={categories}
