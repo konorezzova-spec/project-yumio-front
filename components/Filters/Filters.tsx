@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import Container from "../Container/Container";
 import css from "./Filter.module.css";
 import filter from "/public/filter.svg";
 import close from "/public/close.svg";
@@ -52,8 +51,19 @@ export default function Filters({
     const { name, value } = event.target;
 
     if (name === "category") {
-      const category = value || "all";
-      router.push(`/recipes/filter/${category}?${params.toString()}`);
+      if (pathname.startsWith("/recipes/filter")) {
+        params.delete("category");
+        const category = value || "all";
+        router.push(`/recipes/filter/${category}?${params.toString()}`);
+      }
+      if (pathname.startsWith("/profile")) {
+        if (value) {
+          params.set("category", value);
+        } else {
+          params.delete("category");
+        }
+        router.push(`${pathname}?${params.toString()}`);
+      }
       return;
     }
     if (value) {
@@ -72,7 +82,12 @@ export default function Filters({
     actions.resetForm();
     params.delete("search");
     toggleFilter();
-    router.push(`/recipes/filter/all`);
+    if (pathname.startsWith("/recipes/filter")) {
+      router.push(`/recipes/filter/all`);
+    }
+    if (pathname.startsWith("/profile")) {
+      router.push(`${pathname}`);
+    }
   };
 
   return (
@@ -94,7 +109,7 @@ export default function Filters({
               as="select"
               name="category"
               className={css.filter_select}
-              value={currentCategory || ""}
+              value={currentCategory || searchParams.get("category") || ""}
               onChange={handleChange}
             >
               <option value="">Category</option>
@@ -155,7 +170,7 @@ export default function Filters({
               as="select"
               name="category"
               className={css.filter_select}
-              value={currentCategory || ""}
+              value={currentCategory || searchParams.get("category") || ""}
               onChange={handleChange}
             >
               <option value="">Category</option>
@@ -174,7 +189,7 @@ export default function Filters({
             >
               <option value="">Ingredient</option>
               {ingredients.map(ingredient => (
-                <option key={ingredient._id} value={ingredient.name}>
+                <option key={ingredient._id} value={ingredient._id}>
                   {ingredient.name}
                 </option>
               ))}

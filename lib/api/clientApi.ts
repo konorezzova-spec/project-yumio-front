@@ -1,11 +1,11 @@
-import { Recipe } from "@/types/recipe";
+import { Category, Ingredient, Recipe } from "@/types/recipe";
 import { nextServer } from "./api";
 import { User } from "@/types/user";
 
 export type RecipeId = Recipe["_id"];
 
 export interface fetchParams {
-  search: string;
+  search?: string;
   page: number;
   perPage: number;
   category?: string;
@@ -97,6 +97,16 @@ export interface RegisterRequest {
   password: string;
 }
 
+export const fetchCategories = async (): Promise<Category[]> => {
+  const { data } = await nextServer.get<Category[]>("/categories");
+  return data;
+};
+
+export const fetchIngredients = async (): Promise<Ingredient[]> => {
+  const { data } = await nextServer.get<Ingredient[]>("/ingredients");
+  return data;
+};
+
 export const register = async (data: RegisterRequest) => {
   const res = await nextServer.post<User>("/auth/register", data);
   return res.data;
@@ -158,15 +168,13 @@ export const addToFavorites = async (
   return data;
 };
 
-export const fetchFavorites = async (): Promise<RecipesHttpResponse> => {
-  const { data } = await nextServer.get<Recipe[]>("/favorites");
-  return {
-    recipes: data,
-    page: 1,
-    perPage: data.length,
-    totalPages: 1,
-    totalItems: data.length,
-  };
+export const fetchFavorites = async (
+  fetchParams: fetchParams
+): Promise<RecipesHttpResponse> => {
+  const { data } = await nextServer.get<RecipesHttpResponse>("/favorites", {
+    params: fetchParams,
+  });
+  return data;
 };
 
 export type RemoveFavoritesResponse = {

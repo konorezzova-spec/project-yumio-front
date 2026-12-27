@@ -74,7 +74,7 @@ export const fetchCategories = async (): Promise<Category[]> => {
   return data;
 };
 
-export const fetchingredients = async (): Promise<Ingredient[]> => {
+export const fetchIngredients = async (): Promise<Ingredient[]> => {
   const { data } = await nextServer.get<Ingredient[]>("/ingredients");
   return data;
 };

@@ -1,14 +1,23 @@
 import { cookies } from "next/headers";
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { api } from "../api";
 import { isAxiosError } from "axios";
 import { logErrorResponse } from "../_utils/utils";
 
-export async function GET() {
+export async function GET(request: NextRequest) {
   try {
     const cookieStore = await cookies();
+    const page = Number(request.nextUrl.searchParams.get("page") ?? 1);
+    const category = request.nextUrl.searchParams.get("category") ?? "";
+    const ingredient = request.nextUrl.searchParams.get("ingredient") ?? "";
 
     const res = await api.get("/favorites", {
+      params: {
+        page,
+        perPage: 12,
+        ...(category && { category }),
+        ...(ingredient && { ingredient }),
+      },
       headers: {
         Cookie: cookieStore.toString(),
         "Content-Type": "application/json",
