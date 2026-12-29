@@ -20,6 +20,7 @@ import Container from "@/components/Container/Container";
 interface RecipesClientProps {
   category: undefined | string;
   ingredient?: string;
+  sortBy?: string;
   // categories: Category[];
   // ingredients: Ingredient[];
 }
@@ -29,6 +30,7 @@ export default function RecipesClient({
   // categories,
   // ingredients,
   ingredient,
+  sortBy,
 }: RecipesClientProps) {
   const router = useRouter();
   const pathname = usePathname();
@@ -45,10 +47,11 @@ export default function RecipesClient({
     queryKey: ["Ingredients"],
     queryFn: fetchIngredients,
   });
+
   const { data, error, isLoading, isError, isSuccess } = useQuery({
     queryKey: [
       "Recipes",
-      { search: searchQuery, page: currentPage, category, ingredient },
+      { search: searchQuery, page: currentPage, category, ingredient, sortBy },
     ],
     queryFn: () =>
       fetchRecipes({
@@ -57,6 +60,7 @@ export default function RecipesClient({
         perPage: 12,
         category,
         ingredient,
+        sortBy,
       }),
     enabled: true,
     retry: 1,
@@ -89,6 +93,7 @@ export default function RecipesClient({
             categories={categories}
             currentCategory={category}
             ingredients={ingredients}
+            setCurrentPage={setCurrentPage}
           />
         )}
         {data && data.recipes.length > 0 && (

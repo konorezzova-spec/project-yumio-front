@@ -24,6 +24,7 @@ export default function ProfilePage() {
   const searchParams = useSearchParams();
   const category = searchParams.get("category") ?? "";
   const ingredient = searchParams.get("ingredient") ?? "";
+  const sortBy = searchParams.get("sortBy") ?? "";
 
   const { data: categories } = useQuery({
     queryKey: ["Categories"],
@@ -46,14 +47,20 @@ export default function ProfilePage() {
   } = useInfiniteQuery({
     queryKey: [
       type === "favorites"
-        ? ["Favorites", { page: 1, perPage: 12, category, ingredient }]
+        ? ["Favorites", { page: 1, perPage: 12, category, ingredient, sortBy }]
         : ["OwnRecipes", { page: 1, perPage: 12 }],
     ],
     initialPageParam: 1,
     retry: 1,
     queryFn: ({ pageParam }) =>
       type === "favorites"
-        ? fetchFavorites({ page: pageParam, perPage: 12, category, ingredient })
+        ? fetchFavorites({
+            page: pageParam,
+            perPage: 12,
+            category,
+            ingredient,
+            sortBy,
+          })
         : fetchOwnRecipes({ page: pageParam, perPage: 12 }),
     getNextPageParam: lastPage =>
       lastPage.page < lastPage.totalPages ? lastPage.page + 1 : undefined,

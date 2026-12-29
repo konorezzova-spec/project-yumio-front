@@ -56,6 +56,7 @@ interface MainPageProps {
   }>;
   searchParams: Promise<{
     ingredient?: string;
+    sortBy?: string;
   }>;
 }
 
@@ -69,7 +70,7 @@ export default function MainPage({ params, searchParams }: MainPageProps) {
 async function MainPageContent({ params, searchParams }: MainPageProps) {
   await connection();
   const { slug } = await params;
-  const { ingredient } = await searchParams;
+  const { ingredient, sortBy } = await searchParams;
 
   const category = slug[0] === "all" ? undefined : slug[0];
   const queryClient = new QueryClient();
@@ -89,7 +90,7 @@ async function MainPageContent({ params, searchParams }: MainPageProps) {
       .query({
         queryKey: [
           "Recipes",
-          { search: "", page: 1, perPage: 12, category, ingredient },
+          { search: "", page: 1, perPage: 12, category, ingredient, sortBy },
         ],
         queryFn: () =>
           fetchRecipes({
@@ -98,6 +99,7 @@ async function MainPageContent({ params, searchParams }: MainPageProps) {
             perPage: 12,
             category,
             ingredient,
+            sortBy,
           }),
       })
       //не дозволяє помилці запиту рецептів зупинити рендеринг серверної сторінки
@@ -112,6 +114,7 @@ async function MainPageContent({ params, searchParams }: MainPageProps) {
           // categories={categories}
           // ingredients={ingredients}
           ingredient={ingredient}
+          sortBy={sortBy}
         />
       </HydrationBoundary>
     </>

@@ -12,6 +12,7 @@ export async function GET(request: NextRequest) {
     const rawTag = request.nextUrl.searchParams.get("category") ?? "";
     const category = rawTag === "All" ? "" : rawTag;
     const ingredient = request.nextUrl.searchParams.get("ingredient") ?? "";
+    const sortBy = request.nextUrl.searchParams.get("sortBy") ?? "";
 
     const res = await api.get("/recipes", {
       params: {
@@ -20,6 +21,7 @@ export async function GET(request: NextRequest) {
         perPage: 12,
         ...(category && { category }),
         ...(ingredient && { ingredient }),
+        ...(sortBy && { sortBy }),
       },
       headers: {
         Cookie: cookieStore.toString(),

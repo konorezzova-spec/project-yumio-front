@@ -156,10 +156,12 @@ export const uploadImage = async (file: File): Promise<string> => {
   const { data } = await nextServer.post("/upload", formData);
   return data.url;
 };
+
 type FavoriteResponse = {
   message: string;
   favoritesCount: number;
 };
+
 export const addToFavorites = async (
   recipeId: string
 ): Promise<FavoriteResponse> => {
