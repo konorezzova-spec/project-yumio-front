@@ -14,25 +14,29 @@ interface FilterProps {
   categories: Category[];
   ingredients: Ingredient[];
   currentCategory?: string;
+  setCurrentPage?: (arg: number) => void;
 }
 
 interface FilterFormValues {
   category: string;
   ingredient: string;
-  popular: string;
+  sortBy: string;
 }
 
 const initialValues: FilterFormValues = {
   category: "",
   ingredient: "",
-  popular: "",
+  sortBy: "",
 };
+
+const sortBy = ["popular", "newest", "quickest", "longest"];
 
 export default function Filters({
   total,
   categories,
   currentCategory,
   ingredients,
+  setCurrentPage,
 }: FilterProps) {
   const router = useRouter();
 
@@ -64,6 +68,11 @@ export default function Filters({
         }
         router.push(`${pathname}?${params.toString()}`);
       }
+      toggleFilter();
+      toggleFilter();
+      if (setCurrentPage) {
+        setCurrentPage(1);
+      }
       return;
     }
     if (value) {
@@ -72,6 +81,10 @@ export default function Filters({
       params.delete(name);
     }
 
+    toggleFilter();
+    if (setCurrentPage) {
+      setCurrentPage(1);
+    }
     router.push(`${pathname}?${params.toString()}`);
   };
 
@@ -133,6 +146,20 @@ export default function Filters({
                 </option>
               ))}
             </Field>
+            <Field
+              as="select"
+              name="sortBy"
+              className={css.filter_select}
+              value={searchParams.get("sortBy") || ""}
+              onChange={handleChange}
+            >
+              <option value="">Sort by</option>
+              {sortBy.map(item => (
+                <option key={item} value={item}>
+                  {item}
+                </option>
+              ))}
+            </Field>
           </Form>
         </Formik>
         <button
@@ -191,6 +218,20 @@ export default function Filters({
               {ingredients.map(ingredient => (
                 <option key={ingredient._id} value={ingredient._id}>
                   {ingredient.name}
+                </option>
+              ))}
+            </Field>
+            <Field
+              as="select"
+              name="sortBy"
+              className={css.filter_select}
+              value={searchParams.get("sortBy") || ""}
+              onChange={handleChange}
+            >
+              <option value="">Sort by</option>
+              {sortBy.map(item => (
+                <option key={item} value={item}>
+                  {item}
                 </option>
               ))}
             </Field>

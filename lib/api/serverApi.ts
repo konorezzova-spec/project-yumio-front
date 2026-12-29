@@ -79,9 +79,12 @@ export const fetchIngredients = async (): Promise<Ingredient[]> => {
   return data;
 };
 
-export const fetchFavorites = async (): Promise<Recipe[]> => {
+export const fetchFavorites = async (
+  fetchParams: fetchParams
+): Promise<Recipe[]> => {
   const cookieStore = await cookies();
   const { data } = await nextServer.get<Recipe[]>("/favorites", {
+    params: fetchParams,
     headers: {
       Cookie: cookieStore.toString(),
     },

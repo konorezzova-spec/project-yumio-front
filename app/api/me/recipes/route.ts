@@ -8,10 +8,17 @@ export async function GET(request: NextRequest) {
   try {
     const cookieStore = await cookies();
     const page = Number(request.nextUrl.searchParams.get("page") ?? 1);
+    const category = request.nextUrl.searchParams.get("category") ?? "";
+    const ingredient = request.nextUrl.searchParams.get("ingredient") ?? "";
+    const sortBy = request.nextUrl.searchParams.get("sortBy") ?? "";
+
     const res = await api.get("/me/recipes", {
       params: {
         page,
         perPage: 12,
+        ...(category && { category }),
+        ...(ingredient && { ingredient }),
+        ...(sortBy && { sortBy }),
       },
       headers: { Cookie: cookieStore.toString() },
     });
