@@ -8,7 +8,7 @@ save their favorites, and share their own culinary creations.
 
 ## Live Demo
 
-[Explore Yumio](https://yumio-pied.vercel.app/)
+[Explore Yumio](https://yumio.zaika.ks.ua/recipes/filter/all#hero)
 
 ## Screenshots
 
@@ -38,7 +38,7 @@ place.
   and cooking details.
 - **Favorites** — add and remove recipes from your personal favorites.
 - **Personal Profile** — manage your own recipes and saved recipes.
-- **Pagination** — progressively load recipes in personal collections.
+- **Pagination** — load more recipes in personal collections.
 
 ## Tech Stack
 
